@@ -24,7 +24,7 @@ loom {
     }
     runConfigs {
         "client" {
-            if (System.getProperty("os.name").lowercase().contains("mac")) {
+            if (System.getProperty("os.name").contains("mac", ignoreCase = true)) {
                 // this argument crashes the game on macOS
                 vmArgs.remove("-XstartOnFirstThread")
             }
