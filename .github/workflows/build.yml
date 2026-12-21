@@ -27,7 +27,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build client (Forge 1.8.9 + Mixin)
-        run: ./gradlew build --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
+
+      - name: Show the end of the build log as an annotation
+        if: failure()
+        run: |
+          TAIL=$(tail -n 150 build.log 2>/dev/null | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Gradle log tail::${TAIL}"
 
       - name: Build installer (bundles the client jar)
         run: |
