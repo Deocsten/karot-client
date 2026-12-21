@@ -25,7 +25,7 @@ val clientJar = providers.gradleProperty("clientJar")
 tasks.processResources {
     if (clientJar.isPresent) {
         from(file(clientJar.get())) {
-            rename { "KarotClient.jar" }
+            rename { "karot-client.bin" } // not ".jar": Shadow would unpack it
         }
     }
 }

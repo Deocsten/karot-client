@@ -125,8 +125,8 @@ public final class Installer {
 
         // 2) Karot jar + OptiFine
         deleteOld(mods, "KarotClient");
-        try (InputStream in = Installer.class.getResourceAsStream("/KarotClient.jar")) {
-            if (in == null) throw new IOException("KarotClient.jar is not bundled in this installer build "
+        try (InputStream in = Installer.class.getResourceAsStream("/karot-client.bin")) {
+            if (in == null) throw new IOException("The client jar is not bundled in this installer build "
                     + "(build it with -PclientJar=path/to/KarotClient.jar)");
             Files.copy(in, mods.resolve("KarotClient.jar"), StandardCopyOption.REPLACE_EXISTING);
         }
