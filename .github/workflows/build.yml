@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach files to a release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Gradle runs on 17; the game code is compiled with a Java 8 toolchain
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build client (Forge 1.8.9 + Mixin)
+        run: ./gradlew build --no-daemon
+
+      - name: Build installer (bundles the client jar)
+        run: |
+          CLIENT_JAR=$(ls build/libs/KarotClient-*.jar | head -n 1)
+          echo "Client jar: $CLIENT_JAR"
+          ./gradlew -p installer shadowJar --no-daemon -PclientJar="$GITHUB_WORKSPACE/$CLIENT_JAR"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karot-client
+          path: |
+            build/libs/KarotClient-*.jar
+            installer/build/libs/KarotInstaller.jar
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            build/libs/KarotClient-*.jar
+            installer/build/libs/KarotInstaller.jar

@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "minVersion": "0.7.11",
+  "package": "dev.karot.client.mixin",
+  "refmap": "mixins.karot.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [],
+  "client": [
+    "MixinMinecraft",
+    "MixinEffectRenderer",
+    "MixinEntityRenderer",
+    "MixinRenderGlobal",
+    "MixinGuiScreen"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

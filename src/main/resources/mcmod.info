@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "karotclient",
+    "name": "Karot Client",
+    "description": "Karot Client - a lightweight, PvP-friendly Minecraft 1.8.9 client: FPS boost, effect toggles, customizable HUD, Right Shift menu, arrow-key camera/menu controls.",
+    "version": "1.0.0",
+    "mcversion": "1.8.9",
+    "authorList": ["Karot Client contributors"],
+    "credits": "Powered by Minecraft Forge and SpongePowered Mixin",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

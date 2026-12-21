@@ -1,0 +1,24 @@
+# Gradle / build
+.gradle/
+build/
+out/
+*.class
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Minecraft dev run directory
+run/
+
+# Never commit these (licensing)
+OptiFine*.jar
+optifine*.jar
+*.minecraft.jar
