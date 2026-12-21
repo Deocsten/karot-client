@@ -49,7 +49,7 @@ Cần JDK 8 và 17 (Gradle chạy bằng 17, game được biên dịch bằng t
 ```bash
 ./gradlew build                       # -> build/libs/KarotClient-<version>.jar
 ./gradlew runClient                   # chạy thử trong môi trường dev
-./gradlew -p installer shadowJar -PclientJar=$PWD/build/libs/KarotClient-1.0.0.jar   # -> installer/build/libs/KarotInstaller.jar
+./gradlew -p installer shadowJar -PclientJar=$PWD/build/libs/KarotClient-1.0.0.jar   # -> installer/build/libs/KarotInstaller-1.0.0.jar
 ```
 
 CI (`.github/workflows/build.yml`) build cả hai và đính kèm vào Release khi bạn push tag `v*` (vd. `git tag v1.0.0 && git push --tags`).

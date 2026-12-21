@@ -48,7 +48,7 @@ jobs:
           name: karot-client
           path: |
             build/libs/KarotClient-*.jar
-            installer/build/libs/KarotInstaller.jar
+            installer/build/libs/KarotInstaller-*.jar
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -57,4 +57,4 @@ jobs:
           generate_release_notes: true
           files: |
             build/libs/KarotClient-*.jar
-            installer/build/libs/KarotInstaller.jar
+            installer/build/libs/KarotInstaller-*.jar
